@@ -1,0 +1,1852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rich Wear | Luxury Fashion Boutique</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deep-burgundy: #800020;
+            --cream: #F5F0E6;
+            --dark-charcoal: #1A1A1A;
+            --light-gold: #D4AF37;
+            --soft-white: #FFFFFF;
+            --light-gray: #F8F8F8;
+            --shadow: 0 20px 40px rgba(0,0,0,0.1);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--dark-charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+        
+        .page {
+            display: none;
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Header */
+        .main-header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            padding: 1rem 0;
+        }
+        
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+        
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--deep-burgundy);
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text h1 {
+            font-size: 2rem;
+            color: var(--dark-charcoal);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+        
+        .logo-text .tagline {
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            color: var(--deep-burgundy);
+            text-transform: uppercase;
+            margin-top: 2px;
+        }
+        
+        /* Navigation */
+        .main-nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-charcoal);
+            font-weight: 500;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--deep-burgundy);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--deep-burgundy);
+            transition: var(--transition);
+        }
+        
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        
+        /* Header Actions */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.8rem;
+        }
+        
+        .header-icon {
+            font-size: 1.3rem;
+            color: var(--dark-charcoal);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        
+        .header-icon:hover {
+            background: var(--light-gray);
+            color: var(--deep-burgundy);
+            transform: translateY(-2px);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: var(--deep-burgundy);
+            color: var(--cream);
+            font-size: 0.7rem;
+            font-weight: 700;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--deep-burgundy);
+            color: var(--cream);
+            padding: 16px 40px;
+            border-radius: 0;
+            text-decoration: none;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            border: 2px solid var(--deep-burgundy);
+            transition: var(--transition);
+            cursor: pointer;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: transparent;
+            color: var(--deep-burgundy);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(128, 0, 32, 0.15);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: var(--deep-burgundy);
+            border-color: var(--deep-burgundy);
+        }
+        
+        .btn-outline:hover {
+            background: var(--deep-burgundy);
+            color: var(--cream);
+        }
+        
+        .btn-small {
+            padding: 12px 30px;
+            font-size: 0.85rem;
+        }
+        
+        .btn-full {
+            width: 100%;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            padding-top: 140px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(26,26,26,0.8), rgba(26,26,26,0.8));
+            z-index: -1;
+        }
+        
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            animation: zoomIn 20s infinite alternate;
+        }
+        
+        @keyframes zoomIn {
+            from { transform: scale(1); }
+            to { transform: scale(1.1); }
+        }
+        
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            color: var(--cream);
+            text-align: center;
+        }
+        
+        .hero-tag {
+            color: var(--light-gold);
+            font-size: 1.1rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            display: inline-block;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 8px 20px;
+            border-radius: 30px;
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 2rem;
+            color: var(--cream);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+        
+        /* Collections */
+        .collections-section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title {
+            font-size: 3.2rem;
+            color: var(--dark-charcoal);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--deep-burgundy);
+        }
+        
+        .section-subtitle {
+            color: var(--dark-charcoal);
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 2rem auto 0;
+            opacity: 0.7;
+        }
+        
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        
+        .collection-card {
+            background: var(--soft-white);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 500px;
+        }
+        
+        .collection-card:hover {
+            transform: translateY(-20px);
+            box-shadow: 0 40px 60px rgba(0,0,0,0.15);
+        }
+        
+        .collection-image {
+            height: 70%;
+            overflow: hidden;
+            background: var(--light-gray);
+        }
+        
+        .collection-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .collection-card:hover .collection-image img {
+            transform: scale(1.1);
+        }
+        
+        .collection-content {
+            padding: 2.5rem;
+            height: 30%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .collection-title {
+            font-size: 1.8rem;
+            color: var(--dark-charcoal);
+            margin-bottom: 0.8rem;
+        }
+        
+        .collection-desc {
+            color: #666;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            max-width: 300px;
+        }
+        
+        /* Products */
+        .products-page {
+            padding: 140px 2rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 3rem;
+            color: var(--dark-charcoal);
+            text-align: center;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 3rem;
+            margin-bottom: 5rem;
+        }
+        
+        .product-card {
+            background: var(--soft-white);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--deep-burgundy);
+            color: var(--cream);
+            padding: 8px 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            z-index: 2;
+        }
+        
+        .product-image {
+            height: 380px;
+            overflow: hidden;
+            background: var(--light-gray);
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+        
+        .product-info {
+            padding: 2rem;
+            text-align: center;
+        }
+        
+        .product-category {
+            color: var(--deep-burgundy);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .product-name {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            color: var(--dark-charcoal);
+            line-height: 1.3;
+        }
+        
+        .product-price {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .current-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark-charcoal);
+        }
+        
+        .original-price {
+            font-size: 1.1rem;
+            color: #999;
+            text-decoration: line-through;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        
+        .btn-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light-gray);
+            color: var(--dark-charcoal);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 0;
+        }
+        
+        .btn-icon:hover {
+            background: var(--deep-burgundy);
+            color: var(--cream);
+            transform: translateY(-3px);
+        }
+        
+        /* About Page */
+        .about-page {
+            padding: 140px 2rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+        
+        .about-image {
+            height: 550px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--dark-charcoal);
+            line-height: 1.2;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.8rem;
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+        
+        .value-card {
+            text-align: center;
+            padding: 3rem 2rem;
+            background: var(--soft-white);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border-top: 4px solid var(--deep-burgundy);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.1);
+        }
+        
+        .value-icon {
+            font-size: 3rem;
+            color: var(--deep-burgundy);
+            margin-bottom: 2rem;
+        }
+        
+        .value-title {
+            font-size: 1.6rem;
+            margin-bottom: 1.2rem;
+            color: var(--dark-charcoal);
+        }
+        
+        /* Contact Page */
+        .contact-page {
+            padding: 140px 2rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+        
+        .contact-card {
+            display: flex;
+            align-items: flex-start;
+            gap: 2rem;
+            padding: 2rem;
+            background: var(--soft-white);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--deep-burgundy);
+            color: var(--cream);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-details h4 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--dark-charcoal);
+        }
+        
+        .contact-form {
+            background: var(--soft-white);
+            padding: 3.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .contact-form h3 {
+            font-size: 2rem;
+            margin-bottom: 2.5rem;
+            color: var(--dark-charcoal);
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 500;
+            color: var(--dark-charcoal);
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ddd;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--cream);
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--deep-burgundy);
+            box-shadow: 0 0 0 2px rgba(128, 0, 32, 0.1);
+        }
+        
+        /* Footer */
+        .main-footer {
+            background: var(--dark-charcoal);
+            color: var(--cream);
+            padding: 5rem 2rem 2rem;
+        }
+        
+        .footer-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+        
+        .footer-col h3 {
+            color: var(--light-gold);
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--light-gold);
+        }
+        
+        .footer-col p, .footer-col a {
+            color: rgba(255,255,255,0.8);
+            margin-bottom: 1.2rem;
+            display: block;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .footer-col a:hover {
+            color: var(--light-gold);
+            padding-left: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 2rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--cream);
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background: var(--deep-burgundy);
+            color: var(--cream);
+            border-color: var(--deep-burgundy);
+            transform: translateY(-5px);
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: rgba(255,255,255,0.6);
+            font-size: 0.9rem;
+        }
+        
+        /* Image Fallback */
+        .fallback-image {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #f5f5f5 25%, #e0e0e0 25%, #e0e0e0 50%, #f5f5f5 50%, #f5f5f5 75%, #e0e0e0 75%);
+            background-size: 20px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero-title {
+                font-size: 3.5rem;
+            }
+            
+            .main-nav ul {
+                gap: 1.5rem;
+            }
+            
+            .collections-grid, .products-grid {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                padding: 1rem;
+                gap: 1rem;
+            }
+            
+            .main-nav {
+                width: 100%;
+                overflow-x: auto;
+                padding: 1rem 0;
+            }
+            
+            .main-nav ul {
+                justify-content: center;
+                flex-wrap: nowrap;
+                padding: 0 1rem;
+            }
+            
+            .hero-section {
+                padding-top: 180px;
+            }
+            
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .about-content, .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .collections-grid, .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-title, .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" data-page="home">
+                <div class="logo-icon">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>RICH WEAR</h1>
+                    <div class="tagline">LUXURY BOUTIQUE</div>
+                </div>
+            </a>
+            
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="men">Men's</a></li>
+                    <li><a href="#" class="nav-link" data-page="women">Women's</a></li>
+                    <li><a href="#" class="nav-link" data-page="traditional">Traditional</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="header-icon" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="far fa-heart"></i>
+                </div>
+                <div class="header-icon">
+                    <i class="fas fa-shopping-bag">
+                        <span class="cart-count">0</span>
+                    </i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Home Page -->
+    <div class="page active" id="home">
+        <section class="hero-section">
+            <div class="hero-bg"></div>
+            <div class="hero-content">
+                <div class="hero-tag">Autumn Collection 2024</div>
+                <h1 class="hero-title">Where Elegance Meets Contemporary Style</h1>
+                <p class="hero-subtitle">Discover India's most exclusive collection of premium fashion for men and women. Each piece is crafted with precision and designed for the modern connoisseur.</p>
+                <div class="hero-buttons">
+                    <a href="#" class="btn" data-page="men">
+                        <i class="fas fa-tshirt"></i>
+                        Shop Men's
+                    </a>
+                    <a href="#" class="btn btn-outline" data-page="women">
+                        <i class="fas fa-female"></i>
+                        Shop Women's
+                    </a>
+                    <a href="#" class="btn btn-outline" data-page="traditional">
+                        <i class="fas fa-gem"></i>
+                        Traditional Wear
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="collections-section">
+            <div class="section-header">
+                <h2 class="section-title">Curated Collections</h2>
+                <p class="section-subtitle">Explore our exclusive range of premium fashion collections</p>
+            </div>
+            
+            <div class="collections-grid">
+                <div class="collection-card" data-page="men">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1520975916090-3105956dac38?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Men's Collection" 
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Men\'s Collection</text></svg>';">
+                    </div>
+                    <div class="collection-content">
+                        <h3 class="collection-title">Men's Premium</h3>
+                        <p class="collection-desc">Exclusive suits, casual wear & accessories</p>
+                        <a href="#" class="btn btn-small" data-page="men">Explore Collection</a>
+                    </div>
+                </div>
+                
+                <div class="collection-card" data-page="women">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Women's Collection"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Women\'s Collection</text></svg>';">
+                    </div>
+                    <div class="collection-content">
+                        <h3 class="collection-title">Women's Luxury</h3>
+                        <p class="collection-desc">Evening gowns, dresses & sophisticated outfits</p>
+                        <a href="#" class="btn btn-small" data-page="women">Explore Collection</a>
+                    </div>
+                </div>
+                
+                <div class="collection-card" data-page="traditional">
+                    <div class="collection-image">
+                        <img src="https://images.unsplash.com/photo-1572804013427-4d7ca7268217?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Traditional Collection"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Traditional Collection</text></svg>';">
+                    </div>
+                    <div class="collection-content">
+                        <h3 class="collection-title">Traditional Elegance</h3>
+                        <p class="collection-desc">Sarees, kurtas, sherwanis & ethnic wear</p>
+                        <a href="#" class="btn btn-small" data-page="traditional">Explore Collection</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Men's Collection Page -->
+    <div class="page" id="men">
+        <div class="products-page">
+            <h1 class="page-title">Men's Premium Collection</h1>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-badge">BESTSELLER</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1593032465930-8f7d1ac85221?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Premium Suit"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Executive Suit</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Formal Wear</div>
+                        <h3 class="product-name">Executive Navy Blue Suit</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹14,999</span>
+                            <span class="original-price">₹19,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-badge">NEW</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Casual Blazer"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Casual Blazer</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Casual Wear</div>
+                        <h3 class="product-name">Designer Casual Blazer</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹9,499</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-badge">LIMITED</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1521341057461-6eb5f40b07ab?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Leather Jacket"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Leather Jacket</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Outerwear</div>
+                        <h3 class="product-name">Premium Leather Jacket</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹18,999</span>
+                            <span class="original-price">₹24,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-badge">POPULAR</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Formal Shirt"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Formal Shirt</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Formal Wear</div>
+                        <h3 class="product-name">Italian Cotton Shirt</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹3,499</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-badge">NEW</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Designer Trousers"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Formal Trousers</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Bottom Wear</div>
+                        <h3 class="product-name">Wool Blend Formal Trousers</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹4,999</span>
+                            <span class="original-price">₹6,499</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-badge">SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1552374196-c4e7ffc6e126?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Casual Wear"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Casual Set</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Casual Wear</div>
+                        <h3 class="product-name">Designer Casual Set</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹7,499</span>
+                            <span class="original-price">₹9,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Women's Collection Page -->
+    <div class="page" id="women">
+        <div class="products-page">
+            <h1 class="page-title">Women's Luxury Collection</h1>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-badge">BESTSELLER</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Evening Gown"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Evening Gown</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Evening Wear</div>
+                        <h3 class="product-name">Silk Evening Gown</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹22,999</span>
+                            <span class="original-price">₹28,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-badge">NEW</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1539008835657-9e8e9680c956?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Casual Dress"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Summer Dress</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Casual Wear</div>
+                        <h3 class="product-name">Floral Summer Dress</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹5,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-badge">LIMITED</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Office Wear"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Office Wear</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Office Wear</div>
+                        <h3 class="product-name">Formal Pantsuit Set</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹12,999</span>
+                            <span class="original-price">₹16,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-badge">POPULAR</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1585487000160-6eb9ce6b5a74?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Designer Top"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Designer Set</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Casual Wear</div>
+                        <h3 class="product-name">Designer Blouse & Skirt</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹8,499</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-badge">NEW</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1519457431-44ccd64a579b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Party Wear"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Party Dress</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Party Wear</div>
+                        <h3 class="product-name">Sequined Party Dress</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹15,999</span>
+                            <span class="original-price">₹19,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-badge">SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Designer Set"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Two-Piece Set</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Designer Wear</div>
+                        <h3 class="product-name">Designer Two-Piece Set</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹10,499</span>
+                            <span class="original-price">₹14,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Traditional Collection Page -->
+    <div class="page" id="traditional">
+        <div class="products-page">
+            <h1 class="page-title">Traditional Elegance</h1>
+            
+            <div class="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-badge">BESTSELLER</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1567401893414-76b7b1e5a7a5?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Silk Saree"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Silk Saree</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Women's Ethnic</div>
+                        <h3 class="product-name">Banarasi Silk Saree</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹28,999</span>
+                            <span class="original-price">₹35,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-badge">NEW</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1572804013427-4d7ca7268217?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Designer Kurta"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Silk Kurta</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Men's Ethnic</div>
+                        <h3 class="product-name">Designer Silk Kurta Set</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹11,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-badge">LIMITED</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Lehenga"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Lehenga Choli</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Bridal Wear</div>
+                        <h3 class="product-name">Wedding Lehenga Choli</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹52,999</span>
+                            <span class="original-price">₹65,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-badge">POPULAR</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Sherwani"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Wedding Sherwani</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Men's Ethnic</div>
+                        <h3 class="product-name">Royal Wedding Sherwani</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹38,999</span>
+                            <span class="original-price">₹49,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="product-card">
+                    <div class="product-badge">NEW</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1581044777550-4cfa60707c03?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Kurti Set"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Designer Kurti</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Women's Ethnic</div>
+                        <h3 class="product-name">Designer Kurti with Dupatta</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹7,999</span>
+                            <span class="original-price">₹11,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="product-card">
+                    <div class="product-badge">SALE</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="Indo-Western"
+                             onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">Fusion Dress</text></svg>';">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">Indo-Western</div>
+                        <h3 class="product-name">Fusion Dress Set</h3>
+                        <div class="product-price">
+                            <span class="current-price">₹9,499</span>
+                            <span class="original-price">₹13,999</span>
+                        </div>
+                        <div class="product-actions">
+                            <button class="btn btn-small add-to-cart">Add to Cart</button>
+                            <button class="btn-icon wishlist-btn"><i class="far fa-heart"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Page -->
+    <div class="page" id="about">
+        <div class="about-page">
+            <h1 class="page-title">About Rich Wear</h1>
+            
+            <div class="about-content">
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80" alt="About Us"
+                         onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"400\" height=\"300\" viewBox=\"0 0 400 300\"><rect width=\"400\" height=\"300\" fill=\"%23f5f5f5\"/><text x=\"50%\" y=\"50%\" font-family=\"Arial\" font-size=\"16\" text-anchor=\"middle\" fill=\"%23999\">About Rich Wear</text></svg>';">
+                </div>
+                <div class="about-text">
+                    <h2>Redefining Luxury Fashion in India</h2>
+                    <p>Since 2010, Rich Wear has been at the forefront of luxury fashion, offering discerning customers an unparalleled shopping experience. Our collections represent the perfect fusion of traditional Indian craftsmanship and contemporary global trends.</p>
+                    <p>Each garment in our collection is meticulously crafted using the finest fabrics sourced from around the world. We work with master artisans who bring decades of expertise to every stitch, ensuring that each piece tells a story of quality and sophistication.</p>
+                    <p>Our commitment to excellence extends beyond our products to every aspect of the customer experience, from personalized styling consultations to impeccable after-sales service.</p>
+                    <a href="#" class="btn" data-page="contact">Visit Our Flagship Store</a>
+                </div>
+            </div>
+            
+            <div class="section-header">
+                <h2 class="section-title">Our Values</h2>
+                <p class="section-subtitle">The principles that guide everything we create</p>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-gem"></i>
+                    </div>
+                    <h3 class="value-title">Uncompromising Quality</h3>
+                    <p>We use only premium fabrics and materials, ensuring every garment exceeds expectations.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h3 class="value-title">Personalized Service</h3>
+                    <p>Our style consultants provide personalized attention to help you find your perfect look.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="value-title">Sustainable Practices</h3>
+                    <p>We're committed to ethical sourcing and minimizing our environmental footprint.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="value-title">Artisan Craftsmanship</h3>
+                    <p>We preserve traditional techniques while embracing innovative contemporary designs.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Page -->
+    <div class="page" id="contact">
+        <div class="contact-page">
+            <h1 class="page-title">Contact Us</h1>
+            
+            <div class="contact-container">
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Flagship Store</h4>
+                            <p>Luxury Mall, 5th Floor</p>
+                            <p>Bandra West, Mumbai 400050</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Contact Numbers</h4>
+                            <p>+91 98765 43210</p>
+                            <p>+91 98765 43211 (WhatsApp)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Email Address</h4>
+                            <p>info@richwear.com</p>
+                            <p>support@richwear.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-details">
+                            <h4>Store Hours</h4>
+                            <p>Monday - Saturday: 10 AM - 9 PM</p>
+                            <p>Sunday: 11 AM - 8 PM</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-form">
+                    <h3>Get In Touch</h3>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="Enter your name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="Enter your email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="Enter your phone number">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <select id="subject">
+                                <option value="general">General Inquiry</option>
+                                <option value="order">Order Related</option>
+                                <option value="return">Returns & Exchange</option>
+                                <option value="feedback">Feedback</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Your Message</label>
+                            <textarea id="message" rows="5" placeholder="How can we help you?"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-full">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-col">
+                <h3>Rich Wear</h3>
+                <p>India's premier destination for luxury men's and women's fashion. Experience the perfect blend of tradition and contemporary style.</p>
+                <div class="social-links">
+                    <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-pinterest"></i></a>
+                    <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Quick Links</h3>
+                <a href="#" data-page="home">Home</a>
+                <a href="#" data-page="men">Men's Collection</a>
+                <a href="#" data-page="women">Women's Collection</a>
+                <a href="#" data-page="traditional">Traditional Wear</a>
+                <a href="#" data-page="about">About Us</a>
+                <a href="#" data-page="contact">Contact</a>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Customer Care</h3>
+                <a href="#">Track Your Order</a>
+                <a href="#">Shipping Information</a>
+                <a href="#">Returns & Exchange</a>
+                <a href="#">Size Guide</a>
+                <a href="#">FAQs</a>
+                <a href="#">Privacy Policy</a>
+            </div>
+            
+            <div class="footer-col">
+                <h3>Newsletter</h3>
+                <p>Subscribe for exclusive updates, new arrivals, and special offers.</p>
+                <div class="form-group" style="margin-top: 1rem;">
+                    <input type="email" placeholder="Enter your email" style="margin-bottom: 1rem;">
+                    <button class="btn btn-small" style="width: 100%;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 Rich Wear Luxury Boutique. All Rights Reserved. | Crafted with <i class="fas fa-heart" style="color: var(--light-gold);"></i> for fashion connoisseurs</p>
+        </div>
+    </footer>
+
+    <script>
+        // Fixed Page Navigation
+        const pages = document.querySelectorAll('.page');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const allLinks = document.querySelectorAll('[data-page]');
+        
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.style.display = 'none';
+                page.classList.remove('active');
+            });
+            
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.style.display = 'block';
+                setTimeout(() => {
+                    activePage.classList.add('active');
+                }, 10);
+            }
+            
+            navLinks.forEach(link => link.classList.remove('active'));
+            const activeNavLink = document.querySelector(`.nav-link[data-page="${pageId}"]`);
+            if (activeNavLink) activeNavLink.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        allLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+            });
+        });
+        
+        // Cart System
+        let cartCount = 0;
+        const cartCountElement = document.querySelector('.cart-count');
+        const addToCartButtons = document.querySelectorAll('.add-to-cart');
+        
+        addToCartButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                cartCount++;
+                cartCountElement.textContent = cartCount;
+                
+                // Button animation
+                const originalText = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> Added';
+                this.style.background = '#2E8B57';
+                this.style.borderColor = '#2E8B57';
+                
+                setTimeout(() => {
+                    this.innerHTML = originalText;
+                    this.style.background = '';
+                    this.style.borderColor = '';
+                }, 1500);
+                
+                // Cart icon animation
+                cartCountElement.style.animation = 'none';
+                setTimeout(() => {
+                    cartCountElement.style.animation = 'cartPulse 0.5s';
+                }, 10);
+                
+                showNotification('Item added to cart successfully!', 'success');
+            });
+        });
+        
+        // Wishlist System
+        const wishlistButtons = document.querySelectorAll('.wishlist-btn');
+        wishlistButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const heartIcon = this.querySelector('i');
+                if (heartIcon.classList.contains('far')) {
+                    heartIcon.classList.remove('far');
+                    heartIcon.classList.add('fas');
+                    heartIcon.style.color = 'var(--deep-burgundy)';
+                    showNotification('Added to wishlist!', 'success');
+                } else {
+                    heartIcon.classList.remove('fas');
+                    heartIcon.classList.add('far');
+                    heartIcon.style.color = '';
+                    showNotification('Removed from wishlist!', 'info');
+                }
+            });
+        });
+        
+        // Search Functionality
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            const searchTerm = prompt("What are you looking for today?");
+            if (searchTerm && searchTerm.trim() !== '') {
+                showNotification(`Searching for "${searchTerm}"...`, 'info');
+                // In a real implementation, this would filter products
+            }
+        });
+        
+        // Contact Form
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            
+            if (name && email) {
+                showNotification('Thank you for your message! We will contact you within 24 hours.', 'success');
+                this.reset();
+            } else {
+                showNotification('Please fill in all required fields.', 'error');
+            }
+        });
+        
+        // Newsletter Subscription
+        document.querySelector('.footer-col .btn-small').addEventListener('click', function() {
+            const emailInput = this.parentElement.querySelector('input');
+            const email = emailInput.value.trim();
+            
+            if (email && validateEmail(email)) {
+                showNotification('Thank you for subscribing to our newsletter!', 'success');
+                emailInput.value = '';
+            } else {
+                showNotification('Please enter a valid email address.', 'error');
+                emailInput.focus();
+            }
+        });
+        
+        // Notification System
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            document.querySelectorAll('.custom-notification').forEach(n => n.remove());
+            
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            
+            const bgColor = type === 'success' ? '#2E8B57' : 
+                           type === 'error' ? '#DC143C' : 
+                           'var(--deep-burgundy)';
+            
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: ${bgColor};
+                color: white;
+                padding: 18px 25px;
+                border-radius: 0;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-weight: 500;
+                min-width: 300px;
+                max-width: 400px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                animation: slideInRight 0.4s ease;
+            `;
+            
+            const icon = type === 'success' ? 'fa-check-circle' :
+                        type === 'error' ? 'fa-exclamation-circle' :
+                        'fa-info-circle';
+            
+            notification.innerHTML = `
+                <i class="fas ${icon}"></i>
+                <span>${message}</span>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.4s ease';
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 400);
+            }, 3000);
+        }
+        
+        // Add CSS animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+            @keyframes cartPulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.3); }
+                100% { transform: scale(1); }
+            }
+            .cart-count {
+                animation: cartPulse 0.5s;
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Email validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        // Preload images to ensure they load
+        function preloadImages() {
+            const images = document.querySelectorAll('img');
+            images.forEach(img => {
+                const src = img.getAttribute('src');
+                if (src) {
+                    const image = new Image();
+                    image.src = src;
+                }
+            });
+        }
+        
+        // Initialize
+        window.addEventListener('load', function() {
+            showPage('home');
+            preloadImages();
+            
+            // Add fallback for any broken images
+            document.querySelectorAll('img').forEach(img => {
+                img.addEventListener('error', function() {
+                    this.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23f5f5f5"/><text x="50%" y="50%" font-family="Arial" font-size="16" text-anchor="middle" fill="%23999">Image Loading</text></svg>';
+                });
+            });
+        });
+        
+        // If there's still image loading issues, use local fallbacks
+        function ensureImagesLoad() {
+            const fallbackImages = {
+                'men-collection': 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23f5f5f5"/><text x="50%" y="50%" font-family="Arial" font-size="16" text-anchor="middle" fill="%23999">Men\'s Collection</text></svg>',
+                'women-collection': 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23f5f5f5"/><text x="50%" y="50%" font-family="Arial" font-size="16" text-anchor="middle" fill="%23999">Women\'s Collection</text></svg>',
+                'traditional-collection': 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect width="400" height="300" fill="%23f5f5f5"/><text x="50%" y="50%" font-family="Arial" font-size="16" text-anchor="middle" fill="%23999">Traditional Collection</text></svg>'
+            };
+            
+            // Check if images loaded after 3 seconds
+            setTimeout(() => {
+                document.querySelectorAll('img').forEach(img => {
+                    if (!img.complete || img.naturalHeight === 0) {
+                        const alt = img.alt.toLowerCase();
+                        if (alt.includes('men')) {
+                            img.src = fallbackImages['men-collection'];
+                        } else if (alt.includes('women')) {
+                            img.src = fallbackImages['women-collection'];
+                        } else if (alt.includes('traditional')) {
+                            img.src = fallbackImages['traditional-collection'];
+                        }
+                    }
+                });
+            }, 3000);
+        }
+        
+        // Call image fallback function
+        ensureImagesLoad();
+    </script>
+</body>
+</html>
